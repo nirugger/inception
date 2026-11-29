@@ -1,0 +1,75 @@
+services:
+  mariadb:
+    container_name: mariadb
+    image: mariadb:img
+    build: ./requirements/mariadb
+    env_file: .env
+    secrets:
+      - mdbr_pwd
+      - mdb_pwd
+    healthcheck:
+      test: ["CMD-SHELL", "mariadb-admin ping -h localhost -u root -p\"$$(cat /run/secrets/mdbr_pwd)\" --silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 15s     # tempo di grazia iniziale: i fallimenti non contano
+
+    volumes:
+      - mdb_vol:/var/lib/mysql
+    networks:
+      - mynetwork
+    restart: unless-stopped
+
+  wordpress:
+    container_name: wordpress
+    image: wordpress:img
+    build: ./requirements/wordpress
+    env_file: .env
+    secrets:
+      - wp_admin_pwd
+      - wp_user_pwd
+      - mdb_pwd
+    volumes:
+      - wp_vol:/var/www/html
+    networks:
+      - mynetwork
+    restart: unless-stopped
+    depends_on:
+      mariadb:
+        condition: service_healthy
+
+
+networks:
+  mynetwork:
+    name: mynetwork
+    driver: bridge # approfondire
+
+
+
+volumes:
+  mdb_vol:
+    name: mdb_vol
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /home/nirugger/data/mariadb
+  wp_vol:
+    name: wp_vol
+    driver: local
+    driver_opts:
+      type: none
+      o: bind # approfondire
+      device: /home/nirugger/data/wordpress
+
+
+
+secrets:
+  mdbr_pwd:
+    file: ../secrets/mdbr_pwd
+  mdb_pwd:
+    file: ../secrets/mdb_pwd
+  wp_admin_pwd:
+    file: ../secrets/wp_admin_pwd
+  wp_user_pwd:
+    file: ../secrets/wp_user_pwd

@@ -1,12 +1,23 @@
-.PHONY: up, down
+.PHONY: all up down clean fclean re
 
+
+COMPOSE = docker compose -f srcs/docker-compose.yml
+DATA    = /home/nirugger/data
+
+
+all: up
 
 up:
-	mkdir -p /home/nirugger/data/wordpress /home/nirugger/data/mariadb
-	cd srcs/; docker compose up --build -d
+	mkdir -p $(DATA)/wordpress $(DATA)/mariadb
+	$(COMPOSE) up --build -d
 
 down:
-	cd srcs/; docker compose down
+	$(COMPOSE) down
 
-fclean: down
-	sudo rm -rf /home/nirugger/data/*
+clean: down
+
+fclean:
+	$(COMPOSE) down --rmi all -v
+	sudo rm -rf $(DATA)/*
+
+re: fclean all

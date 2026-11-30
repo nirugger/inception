@@ -5,7 +5,7 @@ RUN apk add --no-cache \
 
 RUN curl -o /usr/local/bin/wp https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar && chmod 755 /usr/local/bin/wp
 
-COPY ./conf/www.conf /etc/php84/php84-fpm.d/www.conf
+COPY ./conf/www.conf /etc/php84/php-fpm.d/www.conf
 
 RUN sed -i 's|^;*error_log = .*|error_log = /proc/self/fd/2|' /etc/php84/php-fpm.conf
 

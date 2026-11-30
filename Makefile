@@ -3,7 +3,7 @@
 
 up:
 	mkdir -p /home/nirugger/data/wordpress /home/nirugger/data/mariadb
-	cd srcs/; docker compose up --build
+	cd srcs/; docker compose up --build -d
 
 down:
 	cd srcs/; docker compose down

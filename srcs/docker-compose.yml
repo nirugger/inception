@@ -38,6 +38,21 @@ services:
       mariadb:
         condition: service_healthy
 
+  nginx:
+    container_name: nginx
+    image: nginx:img
+    build: ./requirements/nginx
+    env_file: .env
+    volumes:
+      - wp_vol:/var/www/html
+    networks:
+      - mynetwork
+    ports:
+      - "443:443"
+    restart: unless-stopped
+    depends_on:
+      - wordpress
+
 
 networks:
   mynetwork:

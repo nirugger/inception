@@ -15,7 +15,7 @@ RUN chown -R mysql:mysql /run/mysqld/ /var/log/mysql/
 # copiando la configurazione di mariadb dentro il contaniner - CAMBIARE bind address perche' 127 nativo non va bene (i docker hanno bisogno di comunicare tra di loro)
 COPY ./conf/mariadb-server.cnf /etc/my.cnf.d/mariadb-server.cnf
 # copiando i comandi di inizializzazione di mariadb dentro il container, e dando permessi di esecuzione
-COPY ./tools/init-db.sh /usr/local/bin/
+COPY ./tools/init-db.sh /usr/local/bin/init-db.sh
 RUN chmod 755 /usr/local/bin/init-db.sh
 
 # serve per documentazione, non pubblica davvero la porta 

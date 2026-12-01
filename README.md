@@ -123,7 +123,7 @@ See [USER_DOC.md](USER_DOC.md) for day-to-day usage and [DEV_DOC.md](DEV_DOC.md)
 - WP-CLI commands — https://developer.wordpress.org/cli/commands/
 - NGINX documentation: `ngx_http_ssl_module`, `ngx_http_fastcgi_module` — https://nginx.org/en/docs/
 - Alpine Linux releases — https://alpinelinux.org/releases/
-- RFC 8996 (deprecation of TLS 1.0 and 1.1)
+- As always, my bestest peers aflorea, fbertozz, mdell-os, and tvanni, without whom I could have barely approached these subjects. Love you guys <3
 
 ### Use of AI
 
@@ -133,9 +133,7 @@ I used an AI assistant (Claude) as a tutor while resuming the project after a br
   self-signed certificates, Docker networks, volumes and secrets.
 - **Code review and debugging**: it reviewed my Dockerfiles, scripts, `docker-compose.yml` and
   Makefile and pointed out bugs (a broken retry loop in `wp-init.sh`, a missing `[mysqld]`
-  group in the MariaDB config, the wrong php-fpm pool directory causing a 502, the `$$` escaping
-  in the Makefile), which I then fixed myself.
+  group in the MariaDB config), which I then fixed myself.
 - **Documentation**: it drafted these Markdown files from the decisions taken in the project;
   I reviewed and adapted them.
 
-All code was written by me, and I can explain every line of it.
